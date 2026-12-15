@@ -12,5 +12,9 @@ Responder siempre con lo que realmente se hizo en el lab. Si no se corrió, no s
 7. ¿Qué es MITRE ATT&CK y cómo lo usás al triagear?
 8. ¿Qué cambia en OT respecto de IT? (disponibilidad primero, protocolos sin autenticación como Modbus, no se puede parchear fácil)
 
+## Playbooks (estudiar)
+- `docs/playbooks/ssh_brute_force.md`: saber la pregunta clave (¿hubo login exitoso?) y las 4 fases de NIST 800-61.
+- `docs/playbooks/ot_unauthorized_modbus_write.md`: saber por qué en OT no se aísla/apaga a ciegas y por qué Modbus no tiene autenticación.
+
 ## Respuesta modelo, a completar con la experiencia real
 (llenar después de cada investigación)
