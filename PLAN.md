@@ -11,6 +11,7 @@ Regla: solo se marca como hecho lo que se corrió y se vio funcionando.
 
 ## Fase 2: OT
 - [ ] Hacer que el SCADA (v20-scada, modo simulador) escriba un log JSON de auditoría
+- [x] Validación estática de `rules/ot_rules.xml` con `tests/validate_rules.py` (no es wazuh-logtest)
 - [ ] Cargar `rules/ot_rules.xml` y probar con `wazuh-logtest`
 - [ ] Escritura Modbus desde IP no autorizada -> alerta
 - [ ] Consigna fuera de rango -> alerta
