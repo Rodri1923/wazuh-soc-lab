@@ -1,0 +1,40 @@
+<!-- Reglas propias OT. IDs 100200-100299 reservados para este lab.
+     Esperan un log JSON de auditoria del SCADA, una linea por evento, por ejemplo:
+     {"event":"modbus_write","src_ip":"192.168.56.99","register":"40001","value":950,"setpoint_status":"out_of_range"}
+     Lista de hosts autorizados: rules/lists/ot_authorized_hosts (copiar a etc/lists/ y registrarla en ossec.conf). -->
+<group name="ot,scada,modbus,">
+
+  <rule id="100200" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="event">^modbus_write$</field>
+    <description>OT: escritura Modbus registrada por el SCADA</description>
+  </rule>
+
+  <rule id="100201" level="10">
+    <if_sid>100200</if_sid>
+    <list field="src_ip" lookup="not_match_key">etc/lists/ot_authorized_hosts</list>
+    <description>OT: escritura Modbus desde IP no autorizada ($(src_ip))</description>
+    <mitre>
+      <id>T0855</id>
+    </mitre>
+  </rule>
+
+  <rule id="100202" level="8">
+    <if_sid>100200</if_sid>
+    <field name="setpoint_status">^out_of_range$</field>
+    <description>OT: consigna fuera de rango en registro $(register)</description>
+    <mitre>
+      <id>T0836</id>
+    </mitre>
+  </rule>
+
+  <rule id="100203" level="12" frequency="8" timeframe="30">
+    <if_matched_sid>100201</if_matched_sid>
+    <same_field>src_ip</same_field>
+    <description>OT: rafaga de escrituras Modbus no autorizadas desde $(src_ip)</description>
+    <mitre>
+      <id>T0855</id>
+    </mitre>
+  </rule>
+
+</group>
