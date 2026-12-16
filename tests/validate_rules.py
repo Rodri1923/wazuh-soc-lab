@@ -75,10 +75,16 @@ def simulate(rules, hosts):
     lines = (ROOT / "tests/samples/scada_audit.jsonl").read_text().splitlines()
     for line in filter(str.strip, lines):
         event = json.loads(line)
-        fired = set()
+        fired, consumed = set(), set()
         for r in sorted(rules, key=lambda x: int(x.get("id"))):
+            # Wazuh evalua solo la primera regla hermana (mismo if_sid) que matchea
+            parent = tuple(sorted(int(e.text) for e in r.findall("if_sid")))
+            if parent and parent in consumed:
+                continue
             if matches(r, event, fired, hosts):
                 fired.add(int(r.get("id")))
+                if parent:
+                    consumed.add(parent)
         if fired != set(event["expect"]):
             errors.append(f"{event['case']}: esperado {sorted(event['expect'])}, salio {sorted(fired)}")
     return errors

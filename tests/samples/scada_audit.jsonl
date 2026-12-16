@@ -1,5 +1,5 @@
 {"case":"authorized_write","event":"modbus_write","src_ip":"192.168.56.10","register":"40001","value":50,"setpoint_status":"ok","expect":[100200]}
 {"case":"unauthorized_write","event":"modbus_write","src_ip":"192.168.56.99","register":"40001","value":50,"setpoint_status":"ok","expect":[100200,100201]}
 {"case":"out_of_range_authorized","event":"modbus_write","src_ip":"192.168.56.10","register":"40002","value":950,"setpoint_status":"out_of_range","expect":[100200,100202]}
-{"case":"unauthorized_and_out_of_range","event":"modbus_write","src_ip":"192.168.56.99","register":"40002","value":950,"setpoint_status":"out_of_range","expect":[100200,100201,100202]}
+{"case":"unauthorized_and_out_of_range","event":"modbus_write","src_ip":"192.168.56.99","register":"40002","value":950,"setpoint_status":"out_of_range","expect":[100200,100201,100204]}
 {"case":"read_not_a_write","event":"modbus_read","src_ip":"192.168.56.99","register":"40001","expect":[]}

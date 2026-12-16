@@ -37,4 +37,16 @@
     </mitre>
   </rule>
 
+  <!-- Hija de 100201: Wazuh evalua solo la primera regla hermana que matchea, asi que 100202 nunca
+       dispara si 100201 ya matcheo. Esta regla recupera el caso combinado (IP no autorizada + fuera de rango). -->
+  <rule id="100204" level="13">
+    <if_sid>100201</if_sid>
+    <field name="setpoint_status">^out_of_range$</field>
+    <description>OT: escritura Modbus NO autorizada con consigna fuera de rango ($(src_ip), registro $(register))</description>
+    <mitre>
+      <id>T0855</id>
+      <id>T0836</id>
+    </mitre>
+  </rule>
+
 </group>
