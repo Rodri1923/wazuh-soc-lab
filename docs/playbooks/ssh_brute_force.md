@@ -1,6 +1,6 @@
 # Playbook: fuerza bruta SSH
 
-Estado: **escrito, sin verificar en Wazuh real**. Los IDs de regla nativos se confirman en el dashboard.
+Estado: **verificado en Wazuh 4.14.11 real** (ver `docs/investigations/ssh_brute_force.md`). Reglas vistas: 5710/5760/5503 (nivel 5) → 5712 y 5551 (nivel 10) al 8.º fallo. Requisito: que el agente vigile `/var/log/auth.log`.
 Marco: NIST SP 800-61 (preparación, detección y análisis, contención/erradicación/recuperación, post-incidente).
 MITRE: T1110 Brute Force.
 
