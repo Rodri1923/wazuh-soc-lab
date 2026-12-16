@@ -31,3 +31,6 @@ Bloquear la IP origen, deshabilitar login por password y root en `sshd_config`, 
 - **Límite que descubrí:** el agente Linux del contenedor NO monitorea `/var/log/auth.log` por defecto; sin un `<localfile>` para ese archivo el ataque pasó invisible (0 alertas). Corregido en `lab/agent-entrypoint.sh`.
 - La alerta de nivel 10 tarda hasta el 8.º fallo; un atacante lento (1 intento cada minuto) no la dispara.
 - Correlacionar fallos con un login exitoso posterior desde la misma IP.
+
+## Captura
+![dashboard SSH](../img/2-ssh-bruteforce.png)

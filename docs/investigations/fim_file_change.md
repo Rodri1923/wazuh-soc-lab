@@ -28,3 +28,6 @@ Comparar con el cambio autorizado, restaurar desde backup/versión conocida, rev
 - Activar `whodata="yes"` (requiere auditd) para saber usuario y proceso.
 - Vigilar rutas críticas reales (`/etc`, `authorized_keys`, crons), no solo un directorio de prueba.
 - El modo `realtime` depende de inotify: no cubre todo el árbol en directorios enormes.
+
+## Captura
+![alertas FIM](../img/3-fim.png)
