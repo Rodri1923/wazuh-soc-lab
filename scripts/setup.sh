@@ -14,6 +14,19 @@ mkdir -p "$WORKDIR" && cd "$WORKDIR"
 cd wazuh-docker/single-node
 
 # El indexer necesita certificados antes del primer arranque
-docker compose -f generate-indexer-certs.yml run --rm generator
+docker compose -f generate-indexer-certs.yml run --rm generator || true
+
+# En Docker sobre macOS (Colima/Docker Desktop) el generador deja el directorio en modo 500 y
+# no puede copiar root-ca-manager.*; ademas los uid 999/1000 no existen en el host. Lo completamos
+# a mano y dejamos los certs legibles (lab local, solo localhost).
+CERTS=config/wazuh_indexer_ssl_certs
+chmod u+w "$CERTS"
+cp -f "$CERTS/root-ca.pem" "$CERTS/root-ca-manager.pem"
+cp -f "$CERTS/root-ca.key" "$CERTS/root-ca-manager.key"
+chmod 644 "$CERTS"/*.pem "$CERTS"/*.key
+[ -f "$CERTS/root-ca-manager.pem" ] || { echo "Faltan certificados"; exit 1; }
+
+# El indexer exige vm.max_map_count >= 262144 en la VM de Docker (Colima)
+command -v colima >/dev/null && colima ssh -- sudo sysctl -w vm.max_map_count=262144 >/dev/null || true
 docker compose up -d
 echo "Dashboard: https://localhost  (credenciales por defecto en el README oficial; cambiarlas)"

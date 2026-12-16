@@ -1,0 +1,13 @@
+# Agente Wazuh de laboratorio: Ubuntu con sshd (objetivo de fuerza bruta) + wazuh-agent
+FROM ubuntu:22.04
+ARG WAZUH_VERSION=4.14.11-1
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends curl gnupg ca-certificates openssh-server rsyslog procps nmap \
+ && curl -fsSL https://packages.wazuh.com/key/GPG-KEY-WAZUH | gpg --dearmor -o /usr/share/keyrings/wazuh.gpg \
+ && echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main" > /etc/apt/sources.list.d/wazuh.list \
+ && apt-get update && apt-get install -y wazuh-agent=${WAZUH_VERSION} \
+ && mkdir -p /run/sshd && useradd -m labuser && echo 'labuser:labpass123' | chpasswd \
+ && rm -rf /var/lib/apt/lists/*
+COPY agent-entrypoint.sh /agent-entrypoint.sh
+RUN chmod +x /agent-entrypoint.sh
+ENTRYPOINT ["/agent-entrypoint.sh"]
