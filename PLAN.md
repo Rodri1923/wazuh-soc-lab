@@ -6,7 +6,7 @@ Regla: solo se marca como hecho lo que se corrió y se vio funcionando.
 - [x] Levantar Wazuh single-node con Docker (`scripts/setup.sh`) — v4.14.11 sobre Colima (macOS arm64, 5 GB a la VM); manager, indexer y dashboard (HTTP 302) arriba
 - [x] Registrar un agente — `lab-agent` (ID 001, contenedor Ubuntu con sshd, `lab/`) Active
 - [ ] Entrar al dashboard https://localhost y ver el agente (solo verifiqué HTTP 302, no el login)
-- [ ] Fuerza bruta SSH -> alerta -> investigación
+- [x] Fuerza bruta SSH -> alerta -> investigación (`docs/investigations/ssh_brute_force.md`; alertas 5712/5551 nivel 10 vistas en alerts.json e indexer; falta captura del dashboard)
 - [ ] FIM (cambio en un archivo vigilado) -> alerta -> investigación
 - [ ] Escaneo con nmap -> qué se ve y qué no (límites de detección)
 
@@ -26,3 +26,4 @@ Regla: solo se marca como hecho lo que se corrió y se vio funcionando.
 - 100201 y 100202 son hermanas hijas de 100200 y Wazuh evalúa solo la primera que matchea: IP no autorizada + fuera de rango solo daba 100201. Resuelto con 100204 (hija de 100201, nivel 13), verificado con logtest.
 - La regla `1` (decoder JSON base) aparece en todo trace de logtest; ignorarla al comparar con `expect` en `tests/samples/scada_audit.jsonl`.
 - v5.0.0 de wazuh-docker es rc y cambió el layout (sin generador de certs): usar v4.14.11.
+- El agente Linux del contenedor no vigila `/var/log/auth.log` por defecto: sin `<localfile>` la fuerza bruta SSH no genera alertas. Corregido en `lab/agent-entrypoint.sh`.
