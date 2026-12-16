@@ -5,10 +5,10 @@ Regla: solo se marca como hecho lo que se corrió y se vio funcionando.
 ## Fase 1: base SIEM
 - [x] Levantar Wazuh single-node con Docker (`scripts/setup.sh`) — v4.14.11 sobre Colima (macOS arm64, 5 GB a la VM); manager, indexer y dashboard (HTTP 302) arriba
 - [x] Registrar un agente — `lab-agent` (ID 001, contenedor Ubuntu con sshd, `lab/`) Active
-- [ ] Entrar al dashboard https://localhost y ver el agente (solo verifiqué HTTP 302, no el login)
+- [x] Entrar al dashboard https://localhost con login y ver alertas SSH (confirmado por Rodrigo en el chat del proyecto: Threat Hunting, `data.srcip: 172.18.0.6`, 33 alertas; yo no lo vi ni tengo la captura en disco)
 - [x] Fuerza bruta SSH -> alerta -> investigación (`docs/investigations/ssh_brute_force.md`; alertas 5712/5551 nivel 10 vistas en alerts.json e indexer; falta captura del dashboard)
-- [ ] FIM (cambio en un archivo vigilado) -> alerta -> investigación
-- [ ] Escaneo con nmap -> qué se ve y qué no (límites de detección)
+- [x] FIM (cambio en un archivo vigilado) -> alerta -> investigación (`docs/investigations/fim_file_change.md`; reglas 554/550/553 vistas en alerts.json)
+- [x] Escaneo con nmap -> qué se ve y qué no (`docs/investigations/nmap_scan.md`; 0 alertas: Wazuh solo no ve escaneos de red)
 
 ## Fase 2: OT
 - [ ] Hacer que el SCADA (v20-scada, modo simulador) escriba un log JSON de auditoría
