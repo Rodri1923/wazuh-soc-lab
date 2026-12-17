@@ -32,7 +32,9 @@ tail -n0 -F $HOME/scada-sim/audit/scada_audit.json | docker exec -i lab-agent sh
 | 192.168.1.75 (no autorizada) | consigna 500 Hz | out_of_range | 100204 (nivel 13) |
 | 192.168.1.75, 9 comandos en pocos segundos | consigna 20 Hz | ok | 100203 (nivel 12, ráfaga) |
 
-Visto en `/var/ossec/logs/alerts/alerts.json` del manager. Falta captura del dashboard (la saca Rodrigo).
+Visto en `/var/ossec/logs/alerts/alerts.json` del manager. Captura del dashboard (Threat Hunting > Events, 2026-12-17, con las reglas 100200 a 100204 y sus niveles): ![Alertas OT en el dashboard](img/scada_ot_alertas_dashboard.png)
+
+En la captura también aparece la regla 504 ("agent disconnected", 07:58 del 17/12): el agente se desconectó cuando la Mac quedó inactiva; no tiene que ver con las reglas OT.
 
 ## Límites (para contarlo honesto en la entrevista)
 - `src_ip` es la IP del cliente HTTP del gateway, no una IP Modbus: en este diseño nadie habla Modbus directo, el gateway es el único que escribe al LOGO!. La regla detecta "quién mandó el comando", no tráfico Modbus de red.
