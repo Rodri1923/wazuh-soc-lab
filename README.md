@@ -17,7 +17,7 @@ y de eventos propios de un entorno industrial (OT/SCADA, Modbus), mapeados a MIT
 | `scripts/` | Setup reproducible del lab |
 | `rules/` | Reglas y listas propias de Wazuh |
 | `docs/investigations/` | Una nota por alerta investigada |
-| `docs/` | Guía de estudio y mapeo MITRE |
+| `docs/` | Investigaciones, playbooks y mapeo MITRE |
 
 ## Evidencia
 Capturas reales del dashboard de Wazuh v4.14.11 sobre el lab.

@@ -20,7 +20,6 @@ Regla: solo se marca como hecho lo que se corrió y se vio funcionando.
 
 ## Fase 3: cierre
 - [ ] Capturas en cada investigación
-- [ ] Guía de estudio revisada
 
 ## Hallazgos
 - 100201 y 100202 son hermanas hijas de 100200 y Wazuh evalúa solo la primera que matchea: IP no autorizada + fuera de rango solo daba 100201. Resuelto con 100204 (hija de 100201, nivel 13), verificado con logtest.
